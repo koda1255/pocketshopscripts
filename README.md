@@ -25,3 +25,26 @@ pip install -r requirements.txt
 ```
 
 3. Run the bot or lister as needed.
+
+Environment variables (PowerShell examples)
+```powershell
+# Set your Discord bot token (do NOT commit this to source control)
+$env:DISCORD_BOT_TOKEN = "<your-discord-bot-token>"
+
+# Set your eBay OAuth token (or use a token file as documented in the lister)
+$env:EBAY_OAUTH_TOKEN = "<your-ebay-oauth-token>"
+
+# Example: set policy IDs (if you have them as env variables)
+$env:EBAY_FULFILLMENT_POLICY_ID = "256353666016"
+$env:EBAY_PAYMENT_POLICY_ID = "256353588016"
+$env:EBAY_RETURN_POLICY_ID = "256353613016"
+```
+
+How to push this branch to GitHub (from your machine)
+```powershell
+cd "C:\Users\dakot\OneDrive\Desktop\localai\.venv\pocketshopscripts_repo"
+git remote add origin https://github.com/dakota125/pocketshopbeta.git
+git push -u origin pocketshopscripts
+```
+
+If this environment cannot push (permission errors), use the bundle `pocketshopscripts.bundle` in the parent folder to import locally and push from a machine with your GitHub account.

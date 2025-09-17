@@ -14,7 +14,11 @@ from EbayMTGCardLister import save_token
 from csv_to_json_converter import process_csv_content
 
 # --- Configuration ---
-DISCORD_BOT_TOKEN = os.getenv('DISCORD_BOT_TOKEN', 'REPLACE_ME')
+# IMPORTANT: Do NOT commit your bot token to source control.
+# Set your Discord bot token in an environment variable named `DISCORD_BOT_TOKEN`.
+# Example (PowerShell): $env:DISCORD_BOT_TOKEN = "your_token_here"
+# The default below is a placeholder so the script won't accidentally run with a real token.
+DISCORD_BOT_TOKEN = os.getenv('DISCORD_BOT_TOKEN', 'YOUR_DISCORD_BOT_TOKEN')
 # The channel the bot will listen for CSV uploads in.
 LISTEN_CHANNEL_NAME = "datadump"
 # The channel where the bot will post results and the bulk CSV.
@@ -334,8 +338,10 @@ async def on_message(message):
 
 
 def start_bot():
-    if DISCORD_BOT_TOKEN == "YOUR_DISCORD_BOT_TOKEN":
-        print("ERROR: Please replace 'YOUR_DISCORD_BOT_TOKEN' in the script with your actual bot token.")
+    # Safety: refuse to run if the token has not been set via environment variable
+    if DISCORD_BOT_TOKEN in (None, "", "YOUR_DISCORD_BOT_TOKEN"):
+        print("ERROR: Discord bot token not set. Please set the DISCORD_BOT_TOKEN environment variable before running.")
+        print("See README.md for instructions. Do not place your token directly in source code.")
         return
     client.run(DISCORD_BOT_TOKEN)
 
